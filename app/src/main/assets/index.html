@@ -49,9 +49,9 @@ h2{font-size:1rem;margin:0 0 10px}
 
   <div class="card">
     <label for="tp">قیمت تابلو (تومان، هر گرم)</label>
-    <input id="tp" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="۲۵٬۷۸۰٬۰۰۰">
+    <input id="tp" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="قیمت تابلو را وارد کنید">
     <div class="small" id="th" style="margin-top:2px"></div>
-    <div style="margin-top:6px"><button class="link" id="rs">بازگشت به قیمت اولیه</button></div>
+    <div style="margin-top:6px"><button class="link" id="rs">پاک کردن قیمت تابلو</button></div>
     <label for="it" style="margin-top:12px">نوع سکه</label>
     <select id="it"></select>
     <div class="row">
@@ -62,7 +62,6 @@ h2{font-size:1rem;margin:0 0 10px}
       <div class="small">قیمت فروش کل</div>
       <div class="big" id="tt">—</div>
       <div class="small" id="tr"></div>
-      <div class="kv"><span>قیمت خرید کل</span><b id="bt" style="color:var(--red)">—</b></div>
       <div class="kv"><span>فروش هر عدد</span><b id="su">—</b></div>
       <div class="kv"><span>خرید هر عدد</span><b id="bu">—</b></div>
     </div>
@@ -83,12 +82,16 @@ h2{font-size:1rem;margin:0 0 10px}
       <thead><tr><th>نام</th><th>وزن (گرم)</th><th>قیمت فروش</th><th>قیمت خرید</th></tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
+    <p style="margin:8px 0"><button class="link" id="ra">بازنشانی همه‌ی کادرها به مقدار اولیه</button> <span class="note">· مقادیر خودکار روی همین دستگاه ذخیره می‌شوند.</span></p>
     <p class="note">قیمت فروش = وزن × تابلو + سود + کارمزد × تابلو، گردشده به ۱۰. قیمت خرید = وزن × تابلو × ضریب خرید. روی هر ردیف بزنید تا در ماشین حساب انتخاب شود. این ابزار توصیه مالی نیست.</p>
   </div>
 </div>
 <script>
 var W=[30,40,50,70,90,100,120,150,200,250,300,350,400,450,500,600,700,800,900,1000,1200,1500,2000];
-var S={i:0},BASE=25780000;
+var S={i:0};
+var KEYS=['tp','k1','k2','bf','s0','s1','s2','s3'],DEF={k1:'0.008',k2:'0.01',bf:'0.93',s0:'250',s1:'350',s2:'450',s3:'600'};
+function save(){try{var o={i:S.i,q:$('q').value};KEYS.forEach(function(k){o[k]=$(k).value});localStorage.setItem('coincalc.v2',JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem('coincalc.v2')||'null');if(!o)return;KEYS.forEach(function(k){if(typeof o[k]==='string'&&o[k])$(k).value=o[k]});if(o.i>=0&&o.i<W.length)S.i=o.i;if(o.q)$('q').value=o.q}catch(e){}}
 var $=function(id){return document.getElementById(id)};
 var fa=function(x,d){return Number(x).toLocaleString('fa-IR',{maximumFractionDigits:d||0})};
 function num(s){s=String(s).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[,٬،\s]/g,'').replace(/[\/٫]/g,'.');var v=parseFloat(s);return isFinite(v)?v:0}
@@ -102,19 +105,19 @@ function buildSelect(){$('it').innerHTML=W.map(function(s,i){return '<option val
 function buildTable(){
   var p=prm();
   $('tb').innerHTML=W.map(function(s,i){var r=price(s,p);
-    return '<tr class="item'+(i===S.i?' sel':'')+'" data-i="'+i+'"><td><b>'+nm(s)+'</b></td><td>'+fa(s/1000,3)+'</td><td><b>'+fa(r.sale)+'</b></td><td class="buy">'+fa(r.buy)+'</td></tr>'}).join('');
+    return '<tr class="item'+(i===S.i?' sel':'')+'" data-i="'+i+'"><td><b>'+nm(s)+'</b></td><td>'+fa(s/1000,3)+'</td><td><b>'+(p.P?fa(r.sale):'—')+'</b></td><td class="buy">'+(p.P?fa(r.buy):'—')+'</td></tr>'}).join('');
 }
 function calc(from){
-  var s=W[S.i],r=price(s,prm()),du=s<1000?s:s/1000,q;
+  var pm=prm(),s=W[S.i],r=price(s,pm),du=s<1000?s:s/1000,q;
   $('gl').textContent=s<1000?'وزن کل (سوت)':'وزن کل (گرم)';
   if(from==='g'){q=num($('g').value)/du;$('q').value=q?String(+q.toFixed(4)):''}
   else{q=num($('q').value);$('g').value=q?String(+(q*du).toFixed(4)):''}
-  var t=q*r.sale*1000;
+  var t=pm.P?q*r.sale*1000:0;
   $('tt').textContent=t?fa(t)+' تومان':'—';
   $('tr').textContent=t?fa(t*10)+' ریال':'';
-  $('bt').textContent=q?fa(q*r.buy*1000)+' تومان':'—';
-  $('su').textContent=fa(r.sale*1000)+' تومان';
-  $('bu').textContent=fa(r.buy*1000)+' تومان';
+  $('su').textContent=pm.P?fa(r.sale*1000)+' تومان':'—';
+  $('bu').textContent=pm.P?fa(r.buy*1000)+' تومان':'—';
+  save();
 }
 function sync(){$('it').value=S.i;buildTable();calc('q')}
 function fmtBoard(){
@@ -131,19 +134,20 @@ $('q').oninput=function(){calc('q')};
 $('g').oninput=function(){calc('g')};
 $('tp').oninput=fmtBoard;
 $('pp').oninput=function(){buildTable();calc('q')};
-$('rs').onclick=function(){$('tp').value=fa(BASE);fmtBoard()};
+$('rs').onclick=function(){$('tp').value='';fmtBoard()};
 $('tb').onclick=function(e){var tr=e.target.closest('tr');if(tr){S.i=+tr.dataset.i;sync()}};
+$('ra').onclick=function(){Object.keys(DEF).forEach(function(k){$(k).value=DEF[k]});$('tp').value='';S.i=0;$('q').value='1';fmtBoard();sync()};
 window.onPrices=function(r){
   var b=$('rf');b.disabled=false;b.textContent='دریافت قیمت تابلو از tgju.org (طلای ۱۸ عیار)';
   if(!r||r.error){$('st').textContent='خطا: '+(r&&r.error||'نامشخص');return}
-  BASE=Math.round(r.gold18/10);$('tp').value=fa(BASE);fmtBoard();
+  $('tp').value=fa(Math.round(r.gold18/10));fmtBoard();
   $('st').textContent='قیمت طلای ۱۸ عیار tgju دریافت شد: '+new Date().toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'});
 };
 $('rf').onclick=function(){
   if(!window.Android){$('st').textContent='دریافت خودکار فقط داخل برنامه اندروید کار می‌کند';return}
   this.disabled=true;this.textContent='در حال دریافت…';Android.fetchPrices();
 };
-buildSelect();$('tp').value=fa(BASE);fmtBoard();sync();
+buildSelect();load();fmtBoard();sync();
 </script>
 </body>
 </html>
