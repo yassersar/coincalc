@@ -41,11 +41,29 @@ h2{font-size:1rem;margin:0 0 10px}
 .pp label{flex:1}
 .rf{width:100%;font:inherit;font-weight:600;padding:11px;margin:0 0 14px;border-radius:12px;border:none;background:var(--gold);color:#fff;cursor:pointer}
 .rf:disabled{opacity:.6}
+.rq{width:70px;padding:6px 8px;text-align:center}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd h1{margin:0}
+.gear{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--gold2);cursor:pointer;padding:0}
+.gear svg{width:24px;height:24px;fill:currentColor}
+.gear:active{background:var(--soft)}
+.back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;color:var(--gold2);background:none;border:none;cursor:pointer;padding:6px 0;margin-bottom:8px}
+[hidden]{display:none!important}
+#it,label[for="it"],.row,.res{display:none}
+
+/* Android theme: velvet green + gold */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#0c3427;--card:#114030;--ink:#f6efd2;--mute:#cdbf8a;--line:#b8962e77;--gold:#d4af37;--gold2:#f0d27a;--soft:#0a2a20;--red:#ff9f8f;color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(212,175,55,.20),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(0,0,0,.40),transparent 60%),linear-gradient(160deg,#0f4a37,#0b3326 60%,#072219);background-attachment:fixed}
+h1{background:linear-gradient(90deg,#f0d27a,#d4af37 60%,#b8962e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.14)),var(--card);border:1px solid #b8962e99;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.rf{color:#143528}
+tr.sel,tr.item:hover{background:rgba(212,175,55,.14)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>ماشین حساب سکه پارسیان</h1>
+  <div id="v-main">
+  <div class="hd"><h1>ماشین حساب سکه پارسیان</h1><button class="gear" id="gear" aria-label="تنظیمات" title="تنظیمات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
   <p class="sub" id="st">قیمت تابلو را وارد کنید؛ قیمت خرید و فروش خودکار حساب می‌شود.</p>
   <button class="rf" id="rf">دریافت قیمت تابلو از tgju.org (طلای ۱۸ عیار)</button>
 
@@ -71,43 +89,56 @@ h2{font-size:1rem;margin:0 0 10px}
 
   <div class="card">
     <h2>جدول قیمت‌ها (هزار تومان)</h2>
-    <div class="pp" id="pp">
-      <div><label for="k1">کارمزد ۱ (زیر ۱۰۰ سوت)</label><input id="k1" inputmode="decimal" value="0.008"></div>
-      <div><label for="k2">کارمزد ۲ (۱۰۰ سوت به بالا)</label><input id="k2" inputmode="decimal" value="0.01"></div>
-      <div><label for="bf">ضریب خرید</label><input id="bf" inputmode="decimal" value="0.93"></div>
-      <div><label for="s0">سود (زیر ۱۰۰ سوت)</label><input id="s0" inputmode="decimal" value="250"></div>
-      <div><label for="s1">سود ۱ (۱۰۰ تا ۳۵۰ سوت)</label><input id="s1" inputmode="decimal" value="350"></div>
-      <div><label for="s2">سود ۲ (۴۰۰ تا ۹۰۰ سوت)</label><input id="s2" inputmode="decimal" value="450"></div>
-      <div><label for="s3">سود ۳ (۱ گرم به بالا)</label><input id="s3" inputmode="decimal" value="600"></div>
-    </div>
     <div class="tw"><table>
-      <thead><tr><th>نام</th><th>وزن (گرم)</th><th>قیمت فروش</th><th>قیمت خرید</th></tr></thead>
+      <thead><tr><th>نام</th><th>تعداد</th><th>قیمت فروش</th><th>قیمت خرید</th></tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
-    <p style="margin:8px 0"><button class="link" id="ra">بازنشانی همه‌ی کادرها به مقدار اولیه</button> <span class="note">· مقادیر خودکار روی همین دستگاه ذخیره می‌شوند.</span></p>
-    <p class="note">قیمت فروش = وزن × تابلو + سود + کارمزد × تابلو، گردشده به ۱۰. قیمت خرید = وزن × تابلو × ضریب خرید. روی هر ردیف بزنید تا در ماشین حساب انتخاب شود. این ابزار توصیه مالی نیست.</p>
+    
+    <p class="note">قیمت فروش = وزن × تابلو + سود + کارمزد × تابلو، گردشده به ۱۰. قیمت خرید = وزن × تابلو × ضریب خرید. این ابزار توصیه مالی نیست.</p>
+  </div>
+  </div>
+  <div id="v-set" hidden>
+    <button class="back" id="back">→ بازگشت</button>
+    <h1>تنظیمات جدول قیمت</h1>
+    <p class="sub">کارمزد، سود و ضریب خرید (سود به هزار تومان)</p>
+    <div class="card">
+      <div class="pp" id="pp">
+        <div><label for="k1">کارمزد ۱ (زیر ۱۰۰ سوت)</label><input id="k1" inputmode="decimal" value="0.008"></div>
+        <div><label for="k2">کارمزد ۲ (۱۰۰ سوت به بالا)</label><input id="k2" inputmode="decimal" value="0.01"></div>
+        <div><label for="bf">ضریب خرید</label><input id="bf" inputmode="decimal" value="0.93"></div>
+        <div><label for="s0">سود (زیر ۱۰۰ سوت)</label><input id="s0" inputmode="decimal" value="250"></div>
+        <div><label for="s1">سود ۱ (۱۰۰ تا ۳۵۰ سوت)</label><input id="s1" inputmode="decimal" value="350"></div>
+        <div><label for="s2">سود ۲ (۴۰۰ تا ۹۰۰ سوت)</label><input id="s2" inputmode="decimal" value="450"></div>
+        <div><label for="s3">سود ۳ (۱ گرم)</label><input id="s3" inputmode="decimal" value="600"></div>
+        <div><label for="s4">سود ۴ (۱٫۲ و ۱٫۵ گرم)</label><input id="s4" inputmode="decimal" value="700"></div>
+        <div><label for="s5">سود ۵ (۲ گرم)</label><input id="s5" inputmode="decimal" value="1000"></div>
+      </div>
+      <p style="margin:8px 0"><button class="link" id="ra">بازنشانی همه‌ی کادرها به مقدار اولیه</button> <span class="note">· مقادیر خودکار روی همین دستگاه ذخیره می‌شوند.</span></p>
+    </div>
   </div>
 </div>
 <script>
 var W=[30,40,50,70,90,100,120,150,200,250,300,350,400,450,500,600,700,800,900,1000,1200,1500,2000];
 var S={i:0};
-var KEYS=['tp','k1','k2','bf','s0','s1','s2','s3'],DEF={k1:'0.008',k2:'0.01',bf:'0.93',s0:'250',s1:'350',s2:'450',s3:'600'};
-function save(){try{var o={i:S.i,q:$('q').value};KEYS.forEach(function(k){o[k]=$(k).value});localStorage.setItem('coincalc.v2',JSON.stringify(o))}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem('coincalc.v2')||'null');if(!o)return;KEYS.forEach(function(k){if(typeof o[k]==='string'&&o[k])$(k).value=o[k]});if(o.i>=0&&o.i<W.length)S.i=o.i;if(o.q)$('q').value=o.q}catch(e){}}
+var QT=W.map(function(){return '1'});
+var KEYS=['tp','k1','k2','bf','s0','s1','s2','s3','s4','s5'],DEF={k1:'0.008',k2:'0.01',bf:'0.93',s0:'250',s1:'350',s2:'450',s3:'600',s4:'700',s5:'1000'};
+function save(){try{var o={i:S.i,q:$('q').value,qt:QT};KEYS.forEach(function(k){o[k]=$(k).value});localStorage.setItem('coincalc.v3',JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem('coincalc.v3')||'null');if(!o)return;KEYS.forEach(function(k){if(typeof o[k]==='string'&&o[k])$(k).value=o[k]});if(o.i>=0&&o.i<W.length)S.i=o.i;if(o.q)$('q').value=o.q;if(Array.isArray(o.qt))o.qt.forEach(function(v,i){if(i<W.length&&typeof v==='string')QT[i]=v})}catch(e){}}
 var $=function(id){return document.getElementById(id)};
 var fa=function(x,d){return Number(x).toLocaleString('fa-IR',{maximumFractionDigits:d||0})};
 function num(s){s=String(s).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[,٬،\s]/g,'').replace(/[\/٫]/g,'.');var v=parseFloat(s);return isFinite(v)?v:0}
 function nm(s){return s<1000?fa(s)+' سوت':fa(s/1000,1)+' گرم'}
-function prm(){var v=function(id){return num($(id).value)};return{P:v('tp')/1000,k1:v('k1'),k2:v('k2'),s0:v('s0'),s1:v('s1'),s2:v('s2'),s3:v('s3'),bf:v('bf')}}
+function prm(){var v=function(id){return num($(id).value)};return{P:v('tp')/1000,k1:v('k1'),k2:v('k2'),s0:v('s0'),s1:v('s1'),s2:v('s2'),s3:v('s3'),s4:v('s4'),s5:v('s5'),bf:v('bf')}}
 function price(s,p){var w=s/1000,r=function(x){return Math.round(x/10)*10},
-  pf=s<100?p.s0:s<400?p.s1:s<1000?p.s2:p.s3,k=s<100?p.k1:p.k2;
+  pf=s<100?p.s0:s<400?p.s1:s<1000?p.s2:s<1200?p.s3:s<2000?p.s4:p.s5,k=s<100?p.k1:p.k2;
   return{sale:r(w*p.P+pf+k*p.P),buy:r(w*p.P*p.bf)}}
 
 function buildSelect(){$('it').innerHTML=W.map(function(s,i){return '<option value="'+i+'">'+nm(s)+'</option>'}).join('')}
+function rp(i,p){var r=price(W[i],p),q=num(QT[i]);return[p.P?fa(r.sale*q):'—',p.P?fa(r.buy*q):'—']}
 function buildTable(){
   var p=prm();
   $('tb').innerHTML=W.map(function(s,i){var r=price(s,p);
-    return '<tr class="item'+(i===S.i?' sel':'')+'" data-i="'+i+'"><td><b>'+nm(s)+'</b></td><td>'+fa(s/1000,3)+'</td><td><b>'+(p.P?fa(r.sale):'—')+'</b></td><td class="buy">'+(p.P?fa(r.buy):'—')+'</td></tr>'}).join('');
+    return '<tr class="item'+(i===S.i?' sel':'')+'" data-i="'+i+'"><td><b>'+nm(s)+'</b></td><td><input class="rq" data-i="'+i+'" inputmode="decimal" value="'+QT[i]+'"></td><td><b class="rs">'+rp(i,p)[0]+'</b></td><td class="buy rb">'+rp(i,p)[1]+'</td></tr>'}).join('');
 }
 function calc(from){
   var pm=prm(),s=W[S.i],r=price(s,pm),du=s<1000?s:s/1000,q;
@@ -137,8 +168,14 @@ $('g').oninput=function(){calc('g')};
 $('tp').oninput=fmtBoard;
 $('pp').oninput=function(){buildTable();calc('q')};
 $('rs').onclick=function(){$('tp').value='';fmtBoard()};
-$('tb').onclick=function(e){var tr=e.target.closest('tr');if(tr){S.i=+tr.dataset.i;sync()}};
-$('ra').onclick=function(){Object.keys(DEF).forEach(function(k){$(k).value=DEF[k]});$('tp').value='';S.i=0;$('q').value='1';fmtBoard();sync()};
+$('tb').onclick=function(e){if(e.target.tagName==='INPUT')return;var tr=e.target.closest('tr');if(tr){S.i=+tr.dataset.i;sync()}};
+$('tb').oninput=function(e){var el=e.target;if(el.className!=='rq')return;var i=+el.dataset.i;QT[i]=el.value;var tr=el.closest('tr'),c=rp(i,prm());tr.querySelector('.rs').textContent=c[0];tr.querySelector('.rb').textContent=c[1];save()};
+$('ra').onclick=function(){Object.keys(DEF).forEach(function(k){$(k).value=DEF[k]});$('tp').value='';S.i=0;$('q').value='1';QT=W.map(function(){return '1'});fmtBoard();sync()};
+var fromGear=false;
+function route(){var s=location.hash==='#settings';$('v-main').hidden=s;$('v-set').hidden=!s;window.scrollTo(0,0)}
+$('gear').onclick=function(){fromGear=true;location.hash='settings'};
+$('back').onclick=function(){if(fromGear){fromGear=false;history.back()}else{location.hash=''}};
+window.onhashchange=route;
 window.onPrices=function(r){
   var b=$('rf');b.disabled=false;b.textContent='دریافت قیمت تابلو از tgju.org (طلای ۱۸ عیار)';
   if(!r||r.error){$('st').textContent='خطا: '+(r&&r.error||'نامشخص');return}
@@ -149,7 +186,7 @@ $('rf').onclick=function(){
   if(!window.Android){$('st').textContent='دریافت خودکار فقط داخل برنامه اندروید کار می‌کند';return}
   this.disabled=true;this.textContent='در حال دریافت…';Android.fetchPrices();
 };
-buildSelect();load();fmtBoard();sync();
+buildSelect();load();fmtBoard();sync();route();
 </script>
 </body>
 </html>
