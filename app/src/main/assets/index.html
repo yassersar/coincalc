@@ -49,6 +49,8 @@ h2{font-size:1rem;margin:0 0 10px}
 .gear:active{background:var(--soft)}
 .back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;color:var(--gold2);background:none;border:none;cursor:pointer;padding:6px 0;margin-bottom:8px}
 [hidden]{display:none!important}
+.qr{vertical-align:middle;margin-inline-start:6px;width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--gold2);cursor:pointer;display:inline-grid;place-items:center}
+.qr svg{width:16px;height:16px;fill:currentColor}
 #it,label[for="it"],.row,.res{display:none}
 
 /* Android theme: velvet green + gold */
@@ -88,9 +90,9 @@ tr.sel,tr.item:hover{background:rgba(212,175,55,.14)}
   </div>
 
   <div class="card">
-    <h2>جدول قیمت‌ها (هزار تومان)</h2>
+    <h2>جدول قیمت‌ها</h2>
     <div class="tw"><table>
-      <thead><tr><th>نام</th><th>تعداد</th><th>قیمت فروش</th><th>قیمت خرید</th></tr></thead>
+      <thead><tr><th>نام</th><th>تعداد<button class="qr" id="qr" type="button" title="همه‌ی تعدادها به ۱" aria-label="همه‌ی تعدادها به ۱"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></th><th>قیمت فروش</th><th>قیمت خرید</th></tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
     
@@ -175,6 +177,7 @@ var fromGear=false;
 function route(){var s=location.hash==='#settings';$('v-main').hidden=s;$('v-set').hidden=!s;window.scrollTo(0,0)}
 $('gear').onclick=function(){fromGear=true;location.hash='settings'};
 $('back').onclick=function(){if(fromGear){fromGear=false;history.back()}else{location.hash=''}};
+$('qr').onclick=function(){QT=W.map(function(){return '1'});buildTable();save()};
 window.onhashchange=route;
 window.onPrices=function(r){
   var b=$('rf');b.disabled=false;b.textContent='دریافت قیمت تابلو از tgju.org (طلای ۱۸ عیار)';
