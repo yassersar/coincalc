@@ -109,8 +109,8 @@ tr.sel,tr.item:hover{background:rgba(212,175,55,.14)}
         <div><label for="k2">کارمزد ۲ (۱۰۰ سوت به بالا)</label><input id="k2" inputmode="decimal" value="0.01"></div>
         <div><label for="bf">ضریب خرید</label><input id="bf" inputmode="decimal" value="0.93"></div>
         <div><label for="s0">سود (زیر ۱۰۰ سوت)</label><input id="s0" inputmode="decimal" value="250"></div>
-        <div><label for="s1">سود ۱ (۱۰۰ تا ۳۵۰ سوت)</label><input id="s1" inputmode="decimal" value="350"></div>
-        <div><label for="s2">سود ۲ (۴۰۰ تا ۹۰۰ سوت)</label><input id="s2" inputmode="decimal" value="450"></div>
+        <div><label for="s1">سود ۱ (۱۰۰ تا ۴۵۰ سوت)</label><input id="s1" inputmode="decimal" value="350"></div>
+        <div><label for="s2">سود ۲ (۵۰۰ تا ۹۰۰ سوت)</label><input id="s2" inputmode="decimal" value="450"></div>
         <div><label for="s3">سود ۳ (۱ گرم)</label><input id="s3" inputmode="decimal" value="600"></div>
         <div><label for="s4">سود ۴ (۱٫۲ و ۱٫۵ گرم)</label><input id="s4" inputmode="decimal" value="700"></div>
         <div><label for="s5">سود ۵ (۲ گرم)</label><input id="s5" inputmode="decimal" value="1000"></div>
@@ -132,7 +132,7 @@ function num(s){s=String(s).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵�
 function nm(s){return s<1000?fa(s)+' سوت':fa(s/1000,1)+' گرم'}
 function prm(){var v=function(id){return num($(id).value)};return{P:v('tp')/1000,k1:v('k1'),k2:v('k2'),s0:v('s0'),s1:v('s1'),s2:v('s2'),s3:v('s3'),s4:v('s4'),s5:v('s5'),bf:v('bf')}}
 function price(s,p){var w=s/1000,r=function(x){return Math.round(x/10)*10},
-  pf=s<100?p.s0:s<400?p.s1:s<1000?p.s2:s<1200?p.s3:s<2000?p.s4:p.s5,k=s<100?p.k1:p.k2;
+  pf=s<100?p.s0:s<500?p.s1:s<1000?p.s2:s<1200?p.s3:s<2000?p.s4:p.s5,k=s<100?p.k1:p.k2;
   return{sale:r(w*p.P+pf+k*p.P),buy:r(w*p.P*p.bf)}}
 
 function buildSelect(){$('it').innerHTML=W.map(function(s,i){return '<option value="'+i+'">'+nm(s)+'</option>'}).join('')}
