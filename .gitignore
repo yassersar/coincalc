@@ -3,3 +3,9 @@ build/
 local.properties
 .idea/
 *.iml
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+gradle-build.log
